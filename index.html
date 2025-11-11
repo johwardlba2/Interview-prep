@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LBA2 Interview Prep-johward-V1.3</title>
+  <style>
+    /* ---------------------------------------------------------------------- */
+    /* THEME & COLOR SYSTEM (CSS Custom Properties) */
+    /* ---------------------------------------------------------------------- */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      
+      /* Professional Theme (Default) */
+      --c-accent: #00a896;
+      --c-primary: #2c3e50;
+      --c-background: #f4f4f4;
+      --c-text: #222;
+      --c-card: #ffffff;
+      --c-border: #e0e0e0;
+      --c-muted-text: #666;
+      --c-success: #3c763d;
+      --c-success-bg: #dff0d8;
+      --c-danger: #a94442;
+      --c-danger-bg: #f2dede;
+
+      /* Ring Colors */
+      --c-ring1: #e53e3e; /* Red for Questions */
+      --c-ring2: #48bb78; /* Green for Principles */
+      --c-ring3: #4299e1; /* Blue for Stories */
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+    
+    /* --- New Themes --- */
+    body.theme-ocean {
+      --c-accent: #0096c7; --c-primary: #023e8a; --c-background: #e9f5f9; --c-text: #0b3954;
+      --c-card: #ffffff; --c-border: #ade8f4; --c-muted-text: #4a6d80; --c-ring1: #e76f51;
+      --c-ring2: #48cae4; --c-ring3: #0077b6;
+    }
+    body.theme-forest {
+      --c-accent: #4c956c; --c-primary: #2c6e49; --c-background: #f4f6f3; --c-text: #1b4332;
+      --c-card: #ffffff; --c-border: #d8e2dc; --c-muted-text: #4c6c5a; --c-ring1: #e53e3e;
+      --c-ring2: #74c69d; --c-ring3: #40916c;
+    }
+    body.theme-sunset {
+      --c-accent: #e76f51; --c-primary: #c44536; --c-background: #fff8f0; --c-text: #3d2c21;
+      --c-card: #ffffff; --c-border: #f4a261; --c-muted-text: #785a44; --c-ring1: #e76f51;
+      --c-ring2: #e9c46a; --c-ring3: #2a9d8f;
+    }
+
+
+    /* --- Dark Mode --- */
+    .dark {
+      --c-primary: #1a242f; --c-background: #121212; --c-text: #e0e0e0; --c-card: #1e1e1e;
+      --c-border: #333333; --c-muted-text: #999; --c-success: #6cc644; --c-success-bg: #1f3524;
+      --c-danger: #f85149; --c-danger-bg: #401a1c;
+      /* Dark Ring Colors */
+      --c-ring1: #fc8181; --c-ring2: #68d391; --c-ring3: #63b3ed;
+    }
+    .dark body.theme-ocean {
+      --c-accent: #48bfe3; --c-primary: #0353a4; --c-background: #001219; --c-text: #e0e0e0;
+      --c-card: #001f2b; --c-border: #003444; --c-muted-text: #a0c2d3; --c-ring1: #f28482;
+      --c-ring2: #89d2e2; --c-ring3: #48bfe3;
+    }
+    .dark body.theme-forest {
+      --c-accent: #6edea1; --c-primary: #40916c; --c-background: #081c15; --c-text: #e0e0e0;
+      --c-card: #1b4332; --c-border: #2d6a4f; --c-muted-text: #b6d1c4; --c-ring1: #fc8181;
+      --c-ring2: #95d5b2; --c-ring3: #52b788;
+    }
+    .dark body.theme-sunset {
+      --c-accent: #f08e75; --c-primary: #d55d3f; --c-background: #26211d; --c-text: #e0e0e0;
+      --c-card: #3d2c21; --c-border: #78350f; --c-muted-text: #d4b49d; --c-ring1: #f08e75;
+      --c-ring2: #efd089; --c-ring3: #43b8a9;
+    }
+    
+    /* ---------------------------------------------------------------------- */
+    /* BASE & LAYOUT STYLES */
+    /* ---------------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      background-color: var(--c-background);
+      color: var(--c-text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background-color: var(--c-primary);
+      color: white;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    
+    .header-logo { display: flex; align-items: center; } /* Removed gap: 0.75rem; */
+    .header-actions { display: flex; gap: 0.5rem; }
+    .header-btn {
+      background: none; border: none; color: white; font-size: 1.5rem;
+      cursor: pointer; padding: 0.25rem; border-radius: 50%;
+      width: 40px; height: 40px; display: flex; align-items: center;
+      justify-content: center; transition: background-color 0.2s;
+    }
+    .header-btn:hover { background-color: rgba(255, 255, 255, 0.1); }
+    
+    /* Removed header img styles as logo was removed */
+
+    header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    
+    main { padding: 1.5rem 1rem; position: relative; }
+    
+    h2 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; }
+    h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem; }
+    
+    /* ---------------------------------------------------------------------- */
+    /* TABS NAVIGATION */
+    /* ---------------------------------------------------------------------- */
+    .tabs-container {
+      background-color: var(--c-primary);
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 64px; /* header height */
+      z-index: 9;
+    }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      color: #e0e0e0;
+      border-bottom: 1px solid #4a5568;
+      scrollbar-width: thin;
+      scrollbar-color: #555 #333;
+    }
+    
+    .tabs::-webkit-scrollbar { height: 4px; }
+    .tabs::-webkit-scrollbar-track { background: #333; }
+    .tabs::-webkit-scrollbar-thumb { background-color: #555; border-radius: 2px; }
+
+    .tab {
+      flex-shrink: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease-in-out;
+      background: none;
+      color: inherit;
+      border-radius: 0;
+    }
+    
+    .tab:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: white;
+    }
+    
+    .tab.active {
+      color: white;
+      border-bottom-color: var(--c-accent);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------------------------------------------------------------------- */
+    /* REUSABLE COMPONENTS (Cards, Buttons, Forms) */
+    /* ---------------------------------------------------------------------- */
+    .card {
+      background-color: var(--c-card);
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--c-border);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--c-border);
+      transition: all 0.2s ease-in-out;
+      color: var(--c-text);
+      background-color: var(--c-card);
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    button:hover { filter: brightness(0.95); }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    .btn-primary { background-color: var(--c-accent); color: white; border-color: var(--c-accent); }
+    .btn-secondary { background-color: transparent; border-color: var(--c-accent); color: var(--c-accent); }
+    .btn-secondary:hover { background-color: var(--c-accent); color: white; }
+    .btn-danger { background-color: var(--c-danger); color: white; border-color: var(--c-danger); }
+    .btn-dark { background-color: #4A5568; color: white; border-color: #4A5568; }
+    .dark .btn-dark { background-color: #718096; border-color: #718096; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.625rem;
+    }
+
+    textarea { min-height: 100px; resize: vertical; }
+    
+    label { font-weight: 600; display: block; margin-bottom: 0.25rem; }
+    
+    /* ---------------------------------------------------------------------- */
+    /* UTILITY & GRID */
+    /* ---------------------------------------------------------------------- */
+    .grid { display: grid; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-w-lg { max-width: 36rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .font-semibold { font-weight: 600; }
+    .text-sm { font-size: 0.875rem; }
+    .italic { font-style: italic; }
+    .text-muted { color: var(--c-muted-text); }
+    .hidden { display: none; }
+    .list-disc { list-style-type: disc; }
+    .list-decimal { list-style-type: decimal; }
+    .pl-5 { padding-left: 1.25rem; }
+    pre { white-space: pre-wrap; word-wrap: break-word; font-family: monospace; }
+    
+    /* ---------------------------------------------------------------------- */
+    /* SPECIFIC COMPONENT STYLES */
+    /* ---------------------------------------------------------------------- */
+    
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4rem, 25vw, 12rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.05;
+      color: var(--c-accent);
+      user-select: none;
+      pointer-events: none;
+    }
+    
+    /* Progress Rings */
+    .rings-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+    }
+    .rings-svg {
+      transform: rotate(-90deg);
+      max-width: 200px;
+      width: 100%;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+    .ring-circle-bg {
+      fill: none;
+      stroke: var(--c-border);
+    }
+    .dark .ring-circle-bg {
+      stroke: #374151;
+    }
+    .ring-circle-fg {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .ring1 { stroke: var(--c-ring1); }
+    .ring2 { stroke: var(--c-ring2); }
+    .ring3 { stroke: var(--c-ring3); }
+    
+    /* Bar Charts */
+    .chart-bar { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; }
+    .chart-label { width: 120px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chart-bar-bg { flex-grow: 1; height: 1.5rem; background-color: #e5e7eb; border-radius: 0.25rem; }
+    .dark .chart-bar-bg { background-color: #374151; }
+    .chart-bar-fill {
+      height: 100%;
+      background-color: var(--c-accent);
+      border-radius: 0.25rem;
+      transition: width 0.5s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 0.5rem;
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Popups / Modals */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s;
+    }
+    
+    .popup-content {
+      background-color: var(--c-card);
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: slideInUp 0.4s;
+    }
+    @keyframes slideInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* STAR Builder Formatting */
+    #s, #t { border-left: 4px solid var(--c-ring1); padding-left: 1rem; }
+    #a { border-left: 4px solid var(--c-ring3); padding-left: 1rem; }
+    #r { border-left: 4px solid var(--c-ring2); padding-left: 1rem; }
+    #practice-s, #practice-t, #practice-a, #practice-r { min-height: 80px; }
+
+    /* Builder Feedback */
+    .feedback { font-size: 0.8rem; padding: 0.25rem 0.5rem; margin-top: 0.25rem; border-radius: 0.25rem; }
+    .feedback.fail { background-color: var(--c-danger-bg); color: var(--c-danger); }
+    .feedback.pass { background-color: var(--c-success-bg); color: var(--c-success); }
+    
+    /* Story Repository */
+    .story-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out, padding-top 0.4s ease-in-out, border-top-color 0.4s;
+      padding-top: 0;
+      border-top: 1px solid transparent;
+    }
+    .story-content.expanded {
+      max-height: 1500px;
+      padding-top: 1rem;
+      margin-top: 1rem;
+      border-top-color: var(--c-border);
+    }
+    
+    /* Principles List */
+    .principle-box {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease-in-out;
+      padding-left: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--c-muted-text);
+    }
+    .principle-box.expanded { max-height: 100px; margin-top: 0.25rem; }
+    
+    /* ---------------------------------------------------------------------- */
+    /* RESPONSIVE DESIGN */
+    /* ---------------------------------------------------------------------- */
+    @media (min-width: 768px) {
+      header h1 { font-size: 1.5rem; }
+      main { padding: 2rem; }
+      .tabs { overflow-x: visible; }
+      .tab { font-size: 1rem; }
+      .grid-cols-md-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .col-span-md-1 { grid-column: span 1 / span 1; }
+      .col-span-md-2 { grid-column: span 2 / span 2; }
+      .w-md-1-3 { width: 33.333333%; }
+    }
+  </style>
+</head>
+<body id="app-body">
+<header>
+  <div class="header-logo">
+    <h1>LBA2 Interview Prep</h1>
+  </div>
+  <div class="header-actions">
+    <button id="theme-toggle-btn" class="header-btn" title="Change Theme">🎨</button>
+    <button id="dark-mode-toggle" class="header-btn" title="Toggle Dark Mode">🌙</button>
+  </div>
+</header>
+
+<div class="tabs-container">
+    <div class="tabs" id="tabs-nav">
+        </div>
+</div>
+
+<main>
+    <div class="watermark" id="watermark">Amazon</div>
+    <div class="content-container" id="content-container">
+        </div>
+</main>
+
+<div class="popup-overlay" id="dailyDrillPopup" style="display: none;">
+    <div class="popup-content text-center">
+        <h3>Daily Drill Reminder</h3>
+        <p class="text-muted my-4">Answer 1 question to keep your streak alive! 🔥</p>
+        <button id="startDrillBtn" class="btn-primary w-full">Let’s Go!</button>
+    </div>
+</div>
+
+<div class="popup-overlay" id="followUpPopup" style="display: none;">
+    <div class="popup-content text-center">
+        <h3 id="followUpPopupTitle">Interviewer Follow-up</h3>
+        <p id="followUpPopupText" class="text-muted my-4"></p>
+        <button id="closeFollowUpBtn" class="btn-primary w-full">Got it!</button>
+    </div>
+</div>
+
+<div class="popup-overlay" id="practicePopup" style="display: none;">
+    <div class="popup-content" style="max-width: 800px;">
+        <h3>Practice Session</h3>
+        <p id="practicePopupQuestion" class="p-4 rounded text-center font-semibold mb-4" style="background-color: var(--c-background); border: 1px solid var(--c-border);"></p>
+        
+        <div id="practicePopupTimer" style="font-size: 2.5rem; font-weight: 700; text-align: center; margin-bottom: 1rem;">3:00</div>
+
+        <div id="practicePopupForm" class="space-y-4">
+            <div>
+                <label for="practice-s">Situation (S)</label>
+                <p class="text-sm text-muted mb-2">Set the scene. Who, where, when? Briefly describe the context and background.</p>
+                <textarea id="practice-s" placeholder="Describe the Situation..."></textarea>
+            </div>
+            <div>
+                <label for="practice-t">Task (T)</label>
+                <p class="text-sm text-muted mb-2">Define your objective. What needed to be done? What was your specific goal or responsibility?</p>
+                <textarea id="practice-t" placeholder="Explain the Task..."></textarea>
+            </div>
+            <div>
+                <label for="practice-a">Action (A)</label>
+                <p class="text-sm text-muted mb-2">Detail <strong>your</strong> steps. Focus on "I" and why you chose that path. This is the core of your answer.</p>
+                <textarea id="practice-a" placeholder="Detail the Actions..."></textarea>
+            </div>
+            <div>
+                <label for="practice-r">Result (R)</label>
+                <p class="text-sm text-muted mb-2">Quantify the outcome. What happened, what was the impact, and what did you learn? Use numbers and metrics where possible.</p>
+                <textarea id="practice-r" placeholder="State the Result..."></textarea>
+            </div>
+        </div>
+        
+        <div class="flex gap-4 mt-6">
+            <button id="cancelPracticeBtn" class="btn-secondary flex-1">Cancel</button>
+            <button id="savePracticeStoryBtn" class="btn-primary flex-1">Stop & Save Story</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+// ----------------------------------------------------------------------
+// --- CONSTANTS & DATA
+// ----------------------------------------------------------------------
+const PRINCIPLES = {
+  "Customer Obsession": "Leaders start with the customer and work backwards.", "Ownership": "Leaders act on behalf of the entire company.", "Invent and Simplify": "Leaders seek out new solutions and reduce complexity.", "Are Right, A Lot": "Leaders have strong judgment and good instincts.", "Learn and Be Curious": "Leaders are never done learning.", "Hire and Develop the Best": "Leaders hire and mentor the best.", "Insist on the Highest Standards": "Leaders continually raise the bar.", "Think Big": "Thinking small is a self-fulfilling prophecy.", "Bias for Action": "Speed matters in business.", "Frugality": "Accomplish more with less.", "Earn Trust": "Leaders build trust with others.", "Dive Deep": "Leaders operate at all levels.", "Have Backbone; Disagree and Commit": "Leaders respectfully challenge decisions.", "Deliver Results": "Leaders focus on key inputs and deliver them.", "Strive to be the Earth's Best Employer": "Leaders work every day to create a safer, more productive, more diverse, and more just work environment.", "Success and Scale Bring Broad Responsibility": "Leaders are humble and thoughtful about the effects of their actions."
+};
+const SAFETY_TIPS = [
+    "Always assume positive intent. If an interviewer's question seems harsh, it's testing your composure, not trying to trap you.", "If you make a mistake or lose your place, DO NOT apologize profusely. A simple, 'Pardon me, let me quickly refocus on the action steps,' is professional and effective.", "Be wary of using the same story for different principles. Interviewers look for breadth; ensure your stories are distinct.", "In a disagreement, never blame a teammate or manager. Focus on the situation, your actions, and the results (A and R).", "If you don't know the answer to a technical question, admit it and immediately explain your Learn and Be Curious process for finding the answer.", "Don't interrupt the interviewer. If they cut you off, let them finish and then politely ask, 'To ensure I fully address your question, may I conclude my final action and result?'", "Always check your audio/video setup 15 minutes before the call. A technical glitch can instantly deplete your confidence.", "Avoid jargon or acronyms that are internal to your current company. Speak in terms of concepts and universally understood business challenges."
+];
+const QUESTIONS = [
+  { text: "Tell me about a time you went above and beyond for a customer.", principle: "Customer Obsession" }, { text: "Describe a time you anticipated a customer's need and met it before they asked.", principle: "Customer Obsession" }, { text: "Tell me about a time you received critical feedback from a customer. How did you react?", principle: "Customer Obsession" }, { text: "Give me an example of a tough decision you made where you had to balance customer experience with business goals.", principle: "Customer Obsession" }, { text: "Describe a time you took ownership of a failing project.", principle: "Ownership" }, { text: "Tell me about a time you had to step in and take responsibility for a mistake that wasn't technically yours.", principle: "Ownership" }, { text: "Describe a time you had to work with incomplete resources or information and still delivered.", principle: "Ownership" }, { text: "Give an example of a time you were faced with two competing priorities from stakeholders. How did you decide what to do?", principle: "Ownership" }, { text: "Tell me about a time you simplified a complex process.", principle: "Invent and Simplify" }, { text: "Give an example of a time you had to quickly innovate to solve a problem.", principle: "Invent and Simplify" }, { text: "Tell me about a time you disagreed with a proposed solution and how you convinced others to try your innovative approach.", principle: "Invent and Simplify" }, { text: "Describe a time you launched a new feature or process that failed initially. What did you learn?", principle: "Invent and Simplify" }, { text: "Describe a time you made a tough decision with limited data.", principle: "Are Right, A Lot" }, { text: "Tell me about a time your judgment proved correct despite a lot of pushback from others.", principle: "Are Right, A Lot" }, { text: "Describe a situation where you realized you were wrong about a major project or assumption.", principle: "Are Right, A Lot" }, { text: "Give an example of a complex problem you solved that required deep analysis and judgment.", principle: "Are Right, A Lot" }, { text: "Tell me about a time you taught yourself a new skill to solve a problem.", principle: "Learn and Be Curious" }, { text: "Describe a project where you applied new knowledge to solve an old problem more effectively.", principle: "Learn and Be Curious" }, { text: "Tell me about an area outside of your expertise where you feel you could have a significant impact.", principle: "Learn and Be Curious" }, { text: "What's the most recent skill you learned, and how did you immediately apply it in your job?", principle: "Learn and Be Curious" }, { text: "Describe a time you mentored someone to success.", principle: "Hire and Develop the Best" }, { text: "Tell me about a challenging team member you had to coach or manage to improve their performance.", principle: "Hire and Develop the Best" }, { text: "Describe a time you delegated a critical task. What was your method for delegation and what was the outcome?", principle: "Hire and Develop the Best" }, { text: "Tell me about a hire you made who was better than you in a specific area. How did you manage that dynamic?", principle: "Hire and Develop the Best" }, { text: "Describe a time you refused to compromise on a high standard, even when it caused conflict or delay.", principle: "Insist on the Highest Standards" }, { text: "Tell me about a time you had to step in and significantly raise the quality bar on a team project.", principle: "Insist on the Highest Standards" }, { text: "Give me an example of a time you inherited a project with low standards. What did you do?", principle: "Insist on the Highest Standards" }, { text: "How do you ensure your team does not become complacent after achieving a major success?", principle: "Insist on the Highest Standards" }, { text: "Describe a decision you made that had a major long-term impact on your team or organization.", principle: "Think Big" }, { text: "Tell me about a time you looked beyond the immediate problem to address a larger, systemic issue.", principle: "Think Big" }, { text: "What is the biggest, most audacious goal you have set for yourself or your team in the past year?", principle: "Think Big" }, { text: "Give an example of a time you were criticized for 'thinking too big.' How did you respond?", principle: "Think Big" }, { text: "Describe a time when you had to act quickly with incomplete information.", principle: "Bias for Action" }, { text: "Tell me about a time you committed a mistake because you moved too quickly.", principle: "Bias for Action" }, { text: "Give an example of a calculated risk you took to speed up a project or overcome an obstacle.", principle: "Bias for Action" }, { text: "Describe a time you saw a problem and immediately took the initiative to solve it, even if it wasn't your primary responsibility.", principle: "Bias for Action" }, { text: "Tell me about a time you had to deliver a major project with extremely limited resources or budget.", principle: "Frugality" }, { text: "Describe a time you found a clever, low-cost way to solve an expensive problem.", principle: "Frugality" }, { text: "Give an example of a time you were challenged by a leader to cut costs. How did you approach it?", principle: "Frugality" }, { text: "How do you balance the need for innovation/quality with the principle of Frugality?", principle: "Frugality" }, { text: "Tell me about a time you had to communicate a difficult message to a team member or stakeholder.", principle: "Earn Trust" }, { text: "Tell me about a time you admitted a mistake to your manager or a customer. What was the outcome?", principle: "Earn Trust" }, { text: "Give an example of a conflict you had with a peer. How did you resolve it and rebuild trust?", principle: "Earn Trust" }, { text: "How do you earn the trust of a new team or a new manager?", principle: "Earn Trust" }, { text: "Describe a time you had to dig into the details of a project to find a solution that others missed.", principle: "Dive Deep" }, { text: "Tell me about a time you used data to disagree with your boss's assumption or direction.", principle: "Dive Deep" }, { text: "Give an example of a problem that required you to master a new domain or technical skill quickly.", principle: "Dive Deep" }, { text: "How do you prevent your team from getting bogged down in details while still ensuring quality and accuracy?", principle: "Dive Deep" }, { text: "Tell me about a time you strongly disagreed with a team's direction. What did you do?", principle: "Have Backbone; Disagree and Commit" }, { text: "Describe a time you had to commit fully to a decision you strongly disagreed with.", principle: "Have Backbone; Disagree and Commit" }, { text: "Give an example of a time you successfully convinced a leadership group to change their minds.", principle: "Have Backbone; Disagree and Commit" }, { text: "Describe a time you were forced to walk back a decision after receiving new information.", principle: "Have Backbone; Disagree and Commit" }, { text: "Tell me about the most challenging goal you've ever had to meet.", principle: "Deliver Results" }, { text: "Describe a time you had to overcome a significant obstacle to deliver a critical result.", principle: "Deliver Results" }, { text: "Give an example of a time you failed to meet a deadline. What did you learn and how did you communicate it?", principle: "Deliver Results" }, { text: "How do you prioritize competing deadlines and resource constraints to ensure you deliver results?", principle: "Deliver Results" }, { text: "Describe a time you made a decision that prioritized team morale or work-life balance over an aggressive deadline.", principle: "Strive to be the Earth's Best Employer" }, { text: "Tell me about a time you advocated for a colleague or team member who was being treated unfairly.", principle: "Strive to be the Earth's Best Employer" }, { text: "How do you foster an inclusive and diverse environment on your team?", principle: "Strive to be the Earth's Best Employer" }, { text: "Give an example of a process you implemented to improve the safety or well-being of your team members.", principle: "Strive to be the Earth's Best Employer" }, { text: "Describe a decision where you had to consider the impact on stakeholders outside of your immediate team or customers.", principle: "Success and Scale Bring Broad Responsibility" }, { text: "Tell me about a time you scaled a project and what unintended negative consequences you proactively planned for.", principle: "Success and Scale Bring Broad Responsibility" }, { text: "Give an example of a time you advocated for a sustainable or community-focused outcome over the quickest business win.", principle: "Success and Scale Bring Broad Responsibility" }, { text: "How do you ensure that your team's success is shared broadly and not perceived as exclusionary?", principle: "Success and Scale Bring Broad Responsibility" }
+];
+const SCENARIO_QUESTIONS = [
+  { text: "A new compliance process adds 5 minutes to every ticket resolution. How do you measure the impact and propose a simpler workflow for your team?", type: "Operational" }, { text: "Design a simple communication plan to ensure a team of 15 virtual employees always knows the top 3 daily priorities and latest policy changes.", type: "Operational" }, { text: "Explain to a new hire, who has no tech background, how our core workflow/tool (e.g., a ticketing system) functions and why accuracy is critical.", type: "Operational" }, { text: "Describe your approach to creating a checklist for a repetitive, high-volume task to minimize human error.", type: "Operational" }, { text: "You have 10 tickets: 2 are P1 (customer PII exposure, needs 1 hour), 5 are P2 (team workflow blocked, needs 2 hours total), and 3 are P3 (process documentation update, needs 30 mins). How do you spend your next 4 hours?", type: "Prioritization" }, { text: "A manager from another team (an internal stakeholder) asks you to drop your current task to assist them with a non-critical urgent request. Your own manager is offline. What do you do?", type: "Prioritization" }, { text: "You're tasked with cutting costs. You identify an old, rarely used software subscription that costs $10k/year. The engineering team insists it 'might be useful someday.' How do you proceed?", type: "Prioritization" }, { text: "You must choose between Project A (guaranteed 10% revenue increase this quarter) and Project B (potential 50% revenue increase in 1 year, 40% chance of failure). Which do you choose and why?", type: "Prioritization" }, { text: "Your team's key performance metric suddenly dropped 25% overnight. What are the first five steps you take to investigate?", type: "RCA" }, { text: "A new automated tool was launched, but you notice your team is manually fixing 1 out of 10 tasks it handles. How do you determine if the tool should be disabled or fixed?", type: "RCA" }, { text: "Your primary contact in another department is consistently delaying necessary approvals, blocking your team's workflow. How do you resolve this operational bottleneck?", type: "RCA" }, { text: "Your team is running at 120% capacity just to meet daily targets. A critical, long-term improvement project is due next month. How do you adjust resources and priorities?", type: "RCA" }
+];
+const FOLLOW_UP_PROMPTS = [
+  "What was the key data point that drove your decision?",
+  "If you could do it again, what single thing would you change?",
+  "How did you measure the success (or failure) of the result?",
+  "What was the biggest risk you took in that situation?",
+  "How did your team members react to your actions?",
+  "What did you learn about yourself in that moment?"
+];
+const TABS = [
+  'Dashboard', 'Questions', 'STAR', 'Builder', 'Stories', 'Principles', 'Tips', 'Coach', 'Practice', 'Scenarios', 'Reflections', '📊 Analytics'
+];
+const THEME_NAMES = ['Professional', 'Ocean', 'Forest', 'Sunset'];
+const TIMER_OPTIONS = [
+  { duration: 180, label: '3:00 (STAR)' },
+  { duration: 30, label: '0:30 (Pitch)' },
+  { duration: 300, label: '5:00 (Deep Dive)' },
+  { duration: 600, label: '10:00 (Design)' }
+];
+
+
+// ----------------------------------------------------------------------
+// --- STATE MANAGEMENT
+// ----------------------------------------------------------------------
+let state = {};
+let timerInterval = null;
+let currentTimerDuration = 180;
+let currentTimerOptionIndex = 0;
+let lastTabChangeTime = Date.now();
+let currentPracticeQuestion = null;
+
+
+function loadState() {
+  const defaultState = {
+    activeTab: 'Dashboard',
+    isDarkMode: false,
+    theme: 'Professional',
+    answeredQuestions: [], // Stores index of QUESTIONS array
+    coveredPrinciples: [],
+    savedStories: [],
+    streak: 0,
+    lastDrillDate: null,
+    editingStoryIndex: null,
+    tabTimeSpent: {},
+  };
+  try {
+    const storedState = JSON.parse(localStorage.getItem('appState'));
+    state = { ...defaultState, ...storedState };
+    // Apply theme on load
+    appBody.className = state.theme === 'Professional' ? '' : `theme-${state.theme.toLowerCase()}`;
+    if (state.isDarkMode) {
+        document.documentElement.classList.add('dark');
+    }
+  } catch (e) {
+    state = defaultState;
+  }
+}
+
+function saveState() {
+  localStorage.setItem('appState', JSON.stringify(state));
+}
+
+
+// ----------------------------------------------------------------------
+// --- TEMPLATING & RENDERING ENGINE
+// ----------------------------------------------------------------------
+const getEl = (id) => document.getElementById(id);
+const appBody = getEl('app-body');
+const tabsNav = getEl('tabs-nav');
+const contentContainer = getEl('content-container');
+const practicePopupTimer = getEl('practicePopupTimer');
+
+function render() {
+  renderNav();
+  renderContent();
+}
+
+function renderNav() {
+  const html = TABS.map(tab => {
+    // Hide Advanced tab until streak hits 7 for gamification - REMOVED ADVANCED LOGIC
+    return `<button class="tab ${state.activeTab === tab ? 'active' : ''}" data-tab="${tab}">${tab}</button>`;
+  }).join('');
+  tabsNav.innerHTML = html;
+}
+
+function renderContent() {
+  const tabName = state.activeTab;
+  let content = `<div class="tab-content active" id="tab-${tabName}">`;
+  
+  switch(tabName) {
+    case 'Dashboard': content += getDashboardHTML(); break;
+    case 'Questions': content += getQuestionsHTML(); break;
+    case 'STAR': content += getStarGuideHTML(); break;
+    case 'Builder': content += getBuilderHTML(); break;
+    case 'Stories': content += getStoriesHTML(); break;
+    case 'Principles': content += getPrinciplesHTML(); break;
+    case 'Tips': content += getTipsHTML(); break;
+    case 'Coach': content += getCoachHTML(); break;
+    case 'Practice': content += getPracticeHTML(); break;
+    case 'Scenarios': content += getScenariosHTML(); break;
+    case 'Reflections': content += getReflectionsHTML(); break; // Added Reflections Tab
+    case '📊 Analytics': content += getAnalyticsHTML(); break;
+  }
+  
+  content += `</div>`;
+  contentContainer.innerHTML = content;
+}
+
+
+// ----------------------------------------------------------------------
+// --- HTML TEMPLATES FOR EACH TAB
+// ----------------------------------------------------------------------
+
+function getProgressRingHTML(percent, cssClass, radius, center, strokeWidth) {
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (Math.min(100, percent) / 100) * circumference;
+  
+  return `
+    <circle class="ring-circle-bg" stroke-width="${strokeWidth}" r="${radius}" cx="${center}" cy="${center}" />
+    <circle class="ring-circle-fg ${cssClass}" 
+            stroke-width="${strokeWidth}" 
+            stroke-dasharray="${circumference}" 
+            stroke-dashoffset="${offset}" 
+            r="${radius}" 
+            cx="${center}" 
+            cy="${center}" />
+  `;
+};
+
+function getDashboardHTML() {
+  const totalQuestions = QUESTIONS.length;
+  const totalPrinciples = Object.keys(PRINCIPLES).length;
+  const answeredCount = state.answeredQuestions.length;
+  const storiesCount = state.savedStories.length;
+  const coveredPrinciplesCount = Array.from(new Set(state.savedStories.map(s => s.principle).filter(p => p !== 'General'))).length;
+  
+  const questionsPercent = (answeredCount / totalQuestions) * 100;
+  const principlesPercent = (coveredPrinciplesCount / totalPrinciples) * 100;
+  const storiesPercent = (storiesCount / totalQuestions) * 100; // Using total questions as a benchmark for total stories needed
+
+  const getDailyTip = () => {
+    // Select a tip based on the day of the year for a 'daily' feel
+    const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+    return SAFETY_TIPS[dayOfYear % SAFETY_TIPS.length];
+  };
+
+  return `
+    <h2>Interview Prep Overview</h2>
+    <div class="grid grid-cols-md-3 gap-6">
+        <div class="card col-span-md-2">
+            <h3 class="font-semibold mb-4">Preparation Progress</h3>
+            <div class="rings-container">
+                <svg class="rings-svg" viewBox="0 0 200 200">
+                    <g transform="translate(100, 100)">
+                        ${getProgressRingHTML(questionsPercent, 'ring1', 85, 0, 18)}
+                        ${getProgressRingHTML(principlesPercent, 'ring2', 65, 0, 18)}
+                        ${getProgressRingHTML(storiesPercent, 'ring3', 45, 0, 18)}
+                    </g>
+                </svg>
+            </div>
+            <div class="grid grid-cols-md-3 gap-4 text-center mt-6">
+                <div>
+                    <span class="font-semibold text-sm" style="color: var(--c-ring1);">Questions Answered</span>
+                    <p style="font-size: 1.25rem; font-weight: 700;">${answeredCount} / ${totalQuestions}</p>
+                </div>
+                <div>
+                    <span class="font-semibold text-sm" style="color: var(--c-ring2);">Principles Covered</span>
+                    <p style="font-size: 1.25rem; font-weight: 700;">${coveredPrinciplesCount} / ${totalPrinciples}</p>
+                </div>
+                <div>
+                    <span class="font-semibold text-sm" style="color: var(--c-ring3);">Saved Stories</span>
+                    <p style="font-size: 1.25rem; font-weight: 700;">${storiesCount} stories</p>
+                </div>
+            </div>
+        </div>
+        <div class="card col-span-md-1">
+            <h3 class="font-semibold mb-2">Daily Drill Streak 🔥</h3>
+            <div class="text-center mt-4">
+                <p class="text-muted">Last completed: ${state.lastDrillDate || 'Never'}</p>
+                <p style="font-size: 1.875rem; font-weight: 700;">${state.streak} days</p>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-cols-md-3 gap-6 mt-6">
+        <div class="card col-span-md-2">
+            <h3 class="font-semibold mb-2">Daily Interview Safety Tip</h3>
+            <p class="text-sm italic text-muted">${getDailyTip()}</p>
+        </div>
+        <div class="card col-span-md-1">
+            <h3 class="font-semibold mb-2">Actions</h3>
+            <div class="space-y-2">
+                <button id="emailMentorBtn" class="btn-secondary w-full">📧 Email Mentor</button>
+                <button id="exportDataBtn" class="btn-dark w-full">💾 Export Data</button>
+                <input type="file" id="importFile" class="hidden" accept=".json">
+                <button id="importDataBtn" class="btn-dark w-full">📤 Import Data</button>
+                <button id="resetProgressBtn" class="btn-danger w-full">⚠️ Reset Progress</button>
+            </div>
+        </div>
+    </div>
+  `;
+}
+
+function getQuestionsHTML() {
+  return `
+    <h2>Amazon Behavioral Questions</h2>
+    <p class="text-muted mb-4">Mark questions as 'answered' when you feel you have a solid STAR story prepared for them. This will track your coverage.</p>
+    <select id="questionFilter" class="w-full w-md-1-3 mb-6">
+        <option value="all">All Principles</option>
+        ${Object.keys(PRINCIPLES).map(p => `<option value="${p}">${p}</option>`).join('')}
+    </select>
+    <ul id="questionList" class="space-y-3"></ul>
+  `;
+}
+
+function getStarGuideHTML() {
+  return `
+    <h2>STAR Method Guide</h2>
+    <div class="space-y-4">
+        <p>Use this structure to ensure your answers are comprehensive, action-oriented, and focused on the result <strong>you</strong> achieved.</p>
+        <div class="card"><h3 style="color: var(--c-accent); font-weight: 700;">S: Situation</h3><p>Set the scene. Who, where, when? Briefly describe the context and background.</p></div>
+        <div class="card"><h3 style="color: var(--c-accent); font-weight: 700;">T: Task</h3><p>Define your objective. What needed to be done? What was your specific goal or responsibility?</p></div>
+        <div class="card"><h3 style="color: var(--c-accent); font-weight: 700;">A: Action</h3><p>Detail <strong>your</strong> steps. Focus on "I" and why you chose that path. This is the core of your answer.</p></div>
+        <div class="card"><h3 style="color: var(--c-accent); font-weight: 700;">R: Result</h3><p>Quantify the outcome. What happened, what was the impact, and what did you learn? Use numbers and metrics where possible.</p></div>
+    </div>
+    <div class="card mt-6">
+        <h3 class="text-sm font-semibold mb-2" style="color: var(--c-ring1);">🚨 Common Pitfall: The "We" Problem</h3>
+        <p class="text-muted text-sm">Interviewers want to know about **your** contribution. When describing the Action (A), consistently use "I" and clearly articulate the *specific* choices and steps you took, even if you were part of a team.</p>
+    </div>
+  `;
+}
+
+function getBuilderHTML() {
+    const editingStory = state.editingStoryIndex !== null ? state.savedStories[state.editingStoryIndex] : {};
+    const isEditing = state.editingStoryIndex !== null;
+
+    return `
+        <h2>${isEditing ? 'Edit Story' : 'New STAR Story Builder'}</h2>
+        <p class="mb-6 text-muted">Draft and refine your behavioral interview stories here. Quality check is performed based on length (40 words for S/T, 75 for A/R).</p>
+        
+        <div class="card space-y-4">
+            <div>
+                <label for="principleFocus">Target Leadership Principle</label>
+                <select id="principleFocus" class="w-full">
+                    ${Object.keys(PRINCIPLES).map(p => `<option value="${p}" ${editingStory.principle === p ? 'selected' : ''}>${p}</option>`).join('')}
+                </select>
+            </div>
+            
+            <div>
+                <label for="storyTitle">Story Title (e.g., Q3 Launch Delay)</label>
+                <input type="text" id="storyTitle" placeholder="A concise title for your story" value="${editingStory.title || ''}">
+            </div>
+            
+            <div>
+                <label for="q">Target Question (Optional but recommended)</label>
+                <textarea id="q" placeholder="Which specific question does this story answer best?" style="min-height: 50px;">${editingStory.q || ''}</textarea>
+            </div>
+        </div>
+
+        <div class="space-y-4 mt-6">
+            <div id="s-group">
+                <label for="s">Situation (S) - Min 40 words</label>
+                <textarea id="s" placeholder="Describe the Situation...">${editingStory.s || ''}</textarea>
+                <div id="s-feedback" class="feedback ${editingStory.s ? (editingStory.s.split(/\s+/).length >= 40 ? 'pass' : 'fail') : ''}">
+                    ${editingStory.s ? `${editingStory.s.split(/\s+/).length} words. Min 40 words recommended.` : 'Min 40 words recommended.'}
+                </div>
+            </div>
+            
+            <div id="t-group">
+                <label for="t">Task (T) - Min 40 words</label>
+                <textarea id="t" placeholder="Explain the Task...">${editingStory.t || ''}</textarea>
+                <div id="t-feedback" class="feedback ${editingStory.t ? (editingStory.t.split(/\s+/).length >= 40 ? 'pass' : 'fail') : ''}">
+                    ${editingStory.t ? `${editingStory.t.split(/\s+/).length} words. Min 40 words recommended.` : 'Min 40 words recommended.'}
+                </div>
+            </div>
+            
+            <div id="a-group">
+                <label for="a">Action (A) - Min 75 words</label>
+                <textarea id="a" placeholder="Detail the Actions...">${editingStory.a || ''}</textarea>
+                <div id="a-feedback" class="feedback ${editingStory.a ? (editingStory.a.split(/\s+/).length >= 75 ? 'pass' : 'fail') : ''}">
+                    ${editingStory.a ? `${editingStory.a.split(/\s+/).length} words. Min 75 words recommended.` : 'Min 75 words recommended.'}
+                </div>
+            </div>
+            
+            <div id="r-group">
+                <label for="r">Result (R) - Min 75 words</label>
+                <textarea id="r" placeholder="State the Result... (MUST include metrics/quantification)">${editingStory.r || ''}</textarea>
+                <div id="r-feedback" class="feedback ${editingStory.r ? (editingStory.r.split(/\s+/).length >= 75 ? 'pass' : 'fail') : ''}">
+                    ${editingStory.r ? `${editingStory.r.split(/\s+/).length} words. Min 75 words recommended.` : 'Min 75 words recommended.'}
+                </div>
+            </div>
+            
+            <button id="saveStoryBtn" class="btn-primary w-full">${isEditing ? 'Update Story' : 'Save Story to Repository'}</button>
+        </div>
+    `;
+}
+
+function getStoriesHTML() {
+  return `
+    <h2>Story Repository (${state.savedStories.length})</h2>
+    <p class="mb-6 text-muted">Your centralized library of prepared STAR stories. **🟢** indicates the story passed the minimum length quality check.</p>
+    <div id="storyRepositoryList" class="space-y-4">
+    </div>
+  `;
+}
+
+function getPrinciplesHTML() {
+  const principlesArray = Object.entries(PRINCIPLES);
+  return `
+    <h2>Amazon Leadership Principles</h2>
+    <p class="mb-6 text-muted">A clear understanding of each principle is vital to framing your STAR stories correctly.</p>
+    
+    <div class="space-y-3" id="principlesList">
+        ${principlesArray.map(([name, definition], index) => `
+            <div class="card cursor-pointer" data-index="${index}">
+                <div class="flex justify-between items-center" data-action="toggle-principle">
+                    <h3 class="font-semibold text-base m-0" style="color: var(--c-ring2);">${name}</h3>
+                    <span class="text-xl" style="transition: transform 0.3s;">▼</span>
+                </div>
+                <div class="principle-box" data-content-index="${index}">
+                    <p class="mt-2">${definition}</p>
+                </div>
+            </div>
+        `).join('')}
+    </div>
+  `;
+}
+
+function getTipsHTML() {
+  return `
+    <h2>High-Impact Interview Tips</h2>
+    <div class="space-y-6">
+        <div class="card">
+            <h3>Preparation & Setup</h3>
+            <ul class="list-disc pl-5 space-y-2 text-muted">
+                <li>Test your tech setup (audio, video, lighting) 30 minutes before the interview.</li>
+                <li>Choose a quiet, distraction-free background.</li>
+                <li>Dress professionally from the waist up.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>How to Close the Interview</h3>
+            <p class="text-muted">Always ask thoughtful, high-level questions for the interviewer. Examples:</p>
+            <ul class="list-disc pl-5 space-y-2 mt-2 text-muted">
+                <li>"What metrics do you use to measure success in this role in the first 6 months?"</li>
+                <li>"What is the biggest challenge the team is facing right now, and how would this role help solve it?"</li>
+                <li>"Can you describe the team culture and how you handle conflicting priorities?"</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Thank-You Email Template</h3>
+            <p class="text-muted">Send within 4 hours. Keep it brief, specific, and reiterate interest.</p>
+            <pre class="mt-2 p-3 rounded" style="background-color: var(--c-background)">Subject: Thank you - [Your Name] - [Role Name] Interview
+
+Dear [Interviewer Name],
+
+Thank you so much for taking the time to speak with me today. I truly enjoyed learning more about [Specific Project/Challenge Discussed].
+
+I am very excited about the opportunity and I am confident that my experience in [Skill 1] and [Skill 2] aligns perfectly with the needs of the team, especially [reiterate a key point from your interview].
+
+I look forward to hearing from you regarding the next steps.
+
+Best regards,
+[Your Name]</pre>
+        </div>
+    </div>
+  `;
+}
+
+function getCoachHTML() {
+  return `
+    <h2>Confidence & Mindset Coaching</h2>
+    <p class="mb-6 text-muted">The interview is a performance. Manage your mindset and presence to succeed.</p>
+    <div class="space-y-6">
+        <div class="card">
+            <h3>Vocal and Delivery Techniques</h3>
+            <ul class="list-disc pl-5 space-y-2 text-muted">
+                <li><strong>Pace:</strong> Speak 10% slower than you think you should. This reduces filler words ("um," "like").</li>
+                <li><strong>Tone:</strong> Lower your vocal register slightly to project authority and calm.</li>
+                <li><strong>The Pause:</strong> Don't rush to answer. A 3-second pause before starting shows composure and thoughtfulness.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Non-Verbal Communication (Virtual)</h3>
+            <ul class="list-disc pl-5 space-y-2 text-muted">
+                <li><strong>Posture:</strong> Sit upright, feet flat on the floor, shoulders relaxed. This projects authority and keeps your voice clear.</li>
+                <li><strong>Eye Contact:</strong> Look directly into your <strong>camera lens</strong>, not at the interviewer's face on the screen. This creates the illusion of direct eye contact.</li>
+                <li><strong>Hand Gestures:</strong> Use moderate hand gestures to emphasize points. Keep your hands visible to signal honesty.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>The 15-Minute Pre-Interview Ritual</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-muted">
+                <li><strong>Review Your Best Story (5 mins):</strong> Read over your strongest "Deliver Results" STAR story to boost confidence.</li>
+                <li><strong>Hydrate (2 mins):</strong> Sip water to keep your throat clear.</li>
+                <li><strong>Power Pose/Deep Breath (5 mins):</strong> Stand up, stretch, and take 10 slow, deep breaths to lower your heart rate.</li>
+                <li><strong>Close Distractions (3 mins):</strong> Silence all notifications and close irrelevant tabs. Total immersion is key.</li>
+            </ol>
+        </div>
+    </div>
+  `;
+}
+
+function getPracticeHTML() {
+    return `
+        <h2>Mock Interview Practice</h2>
+        <p class="mb-6 text-muted text-center">Start a timed session to practice delivering a structured answer under pressure.</p>
+        <div class="card max-w-lg mx-auto">
+            <div class="grid gap-4" style="grid-template-columns: 1fr 1fr;">
+                <button id="getStarQuestionBtn" class="btn-primary">STAR Question Drill</button>
+                <button id="getMixedQuestionBtn" class="btn-secondary">Mixed Mode Drill</button>
+            </div>
+            <p class="text-center text-sm text-muted mt-4">Current Timer: <span id="timer-setting-display">${TIMER_OPTIONS[currentTimerOptionIndex].label}</span></p>
+            <button id="toggleTimerBtn" class="w-full mt-2 btn-dark" style="background-color: #e5e7eb; color: #1f2937;">Click to change timer</button>
+            <style>.dark #toggleTimerBtn { background-color: #374151; color: #f3f4f6; }</style>
+        </div>
+    `;
+}
+
+function getScenariosHTML() {
+    const renderList = (type) => `<ul class="list-disc pl-5 space-y-2 text-muted">${SCENARIO_QUESTIONS.filter(q=>q.type===type).map(q => `<li>${q.text}</li>`).join('')}</ul>`;
+    
+    return `
+        <h2>Role-Specific Scenarios</h2>
+        <p class="mb-6 text-muted">These questions test critical thinking, prioritization, and operational depth. They are often used as follow-ups or dedicated scenario questions.</p>
+        
+        <div class="space-y-6">
+            <div class="card">
+                <h3 style="color: var(--c-ring1);">Operational Challenges</h3>
+                ${renderList('Operational')}
+            </div>
+            <div class="card">
+                <h3 style="color: var(--c-ring3);">Prioritization & Trade-offs</h3>
+                ${renderList('Prioritization')}
+            </div>
+            <div class="card">
+                <h3 style="color: var(--c-ring2);">Root Cause Analysis (RCA)</h3>
+                ${renderList('RCA')}
+            </div>
+        </div>
+    `;
+}
+
+// Added Reflections Tab Content
+function getReflectionsHTML() {
+    return `
+        <h2>Post-Interview Reflection Practices</h2>
+        <p class="mb-6 text-muted">A structured reflection is the most critical step for continuous improvement. Use the following framework after every mock or real interview.</p>
+        
+        <div class="space-y-6">
+            <div class="card">
+                <h3>The 4A Reflection Framework</h3>
+                <ul class="list-disc pl-5 space-y-3 text-muted">
+                    <li><strong>Analyze:</strong> Immediately write down every question you were asked and map it to the corresponding Leadership Principle (LP). Which LPs were you *not* asked?</li>
+                    <li><strong>Assess:</strong> For each question, score your answer (1-5, 5 being perfect). Identify your weakest answer. Did you use STAR correctly? Did you use "I" or "We"?</li>
+                    <li><strong>Action Plan:</strong> Take your weakest story and rewrite/refine it in the Builder tab. Find a stronger, quantified result. Identify one new story you need to develop.</li>
+                    <li><strong>Adjust:</strong> Before your next session, review your Action Plan and practice only the weakest stories and principles identified.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Metrics for Self-Correction</h3>
+                <p class="text-muted">Use these simple metrics to guide your story adjustments:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-2 text-muted">
+                    <li><strong>"I" Ratio:</strong> Count how many times you used "I" vs. "We" in your Action step. Aim for 80% "I" or higher.</li>
+                    <li><strong>Quantification Rate:</strong> Did your Result (R) include at least one number, metric, or percentage? (e.g., "saved $10k," "increased efficiency by 15%").</li>
+                    <li><strong>Principle Alignment:</strong> Did your story actually demonstrate the principle? (e.g., did your 'Frugality' story focus on cost, or was it a 'Bias for Action' story in disguise?)</li>
+                </ul>
+            </div>
+        </div>
+    `;
+}
+
+function getAnalyticsHTML() {
+    const timeEntries = Object.entries(state.tabTimeSpent)
+        .filter(([, time]) => time > 0)
+        .sort((a, b) => b[1] - a[1]);
+        
+    const maxTime = timeEntries.length > 0 ? timeEntries[0][1] : 1;
+    
+    // Moved formatDuration definition out of this function for reuse
+
+    return `
+        <h2>📊 Study Analytics: Time Spent</h2>
+        <p class="mb-6 text-muted">This chart tracks how much time you have spent in each tab. Focus your efforts on the areas with the least time spent!</p>
+        <div class="card">
+            ${timeEntries.length > 0 ? `
+                <div class="space-y-3">
+                    ${timeEntries.map(([tab, time]) => `
+                        <div class="chart-bar">
+                            <span class="chart-label">${tab}</span>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar-fill" style="width: ${Math.max(10, (time / maxTime) * 100)}%;">${formatDuration(time)}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : `<p class="text-sm text-muted">No time data recorded yet. Switch between tabs to begin tracking!</p>`}
+        </div>
+        <button id="resetTimeBtn" class="btn-danger mt-6">⚠️ Reset Time Tracking Data</button>
+    `;
+}
+
+
+// ----------------------------------------------------------------------
+// --- EVENT HANDLERS & LOGIC
+// ----------------------------------------------------------------------
+
+// Helper function for time formatting (Moved for re-use)
+const formatDuration = (seconds) => {
+    if (seconds === 0) return '0s';
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = Math.round(seconds % 60);
+    
+    let parts = [];
+    if (h > 0) parts.push(`${h}h`);
+    if (m > 0) parts.push(`${m}m`);
+    if (s > 0 && h === 0) parts.push(`${s}s`);
+    
+    return parts.join(' ') || '0s';
+};
+
+// NEW FUNCTION: Generates the mailto link with progress details
+function generateMentorEmail() {
+    const totalQuestions = QUESTIONS.length;
+    const totalPrinciples = Object.keys(PRINCIPLES).length;
+    const answeredCount = state.answeredQuestions.length;
+    const storiesCount = state.savedStories.length;
+    const coveredPrinciplesCount = Array.from(new Set(state.savedStories.map(s => s.principle).filter(p => p !== 'General'))).length;
+    
+    // Progress Summary
+    let body = `Hello Mentor,%0A%0A`;
+    body += `Here is a summary of my LBA2 Interview Prep progress:%0A%0A`;
+    body += `--- Progress Summary ---%0A`;
+    body += `🔥 Current Drill Streak: ${state.streak} days%0A`;
+    body += `❓ Questions Answered: ${answeredCount} / ${totalQuestions}%0A`;
+    body += `✅ Principles Covered: ${coveredPrinciplesCount} / ${totalPrinciples}%0A`;
+    body += `📚 Total STAR Stories Saved: ${storiesCount}%0A%0A`;
+    
+    // Time Spent Breakdown
+    body += `--- Study Time Breakdown ---%0A`;
+    const timeEntries = Object.entries(state.tabTimeSpent)
+        .filter(([, time]) => time > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+    if (timeEntries.length > 0) {
+        timeEntries.forEach(([tab, time]) => {
+            body += `${tab}: ${formatDuration(time)}%0A`;
+        });
+    } else {
+        body += `No time tracking data recorded yet.%0A`;
+    }
+    body += `%0A--- Next Steps/Questions ---%0A`;
+    body += `I have been focusing on [specific principle, e.g., Dive Deep] and plan to practice [specific tab, e.g., Scenarios] next.%0A`;
+    body += `My main question for you is: [Type your question here]%0A%0A`;
+    body += `Thank you,%0A[Your Name]`;
+
+    const subject = `LBA2 Prep Progress Update - ${new Date().toLocaleDateString('en-US')}`;
+    const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${body}`;
+    
+    // Open the email client
+    window.location.href = mailtoLink;
+}
+
+function attachEventListeners() {
+    // Clear previous listeners to prevent duplicates on re-render
+    tabsNav.removeEventListener('click', handleTabNavClick);
+    getEl('dark-mode-toggle').removeEventListener('click', handleDarkModeToggle);
+    getEl('theme-toggle-btn').removeEventListener('click', handleThemeToggle);
+
+    // Global Listeners
+    tabsNav.addEventListener('click', handleTabNavClick);
+    getEl('dark-mode-toggle').addEventListener('click', handleDarkModeToggle);
+    getEl('theme-toggle-btn').addEventListener('click', handleThemeToggle);
+    
+    // Setup listeners for the active tab
+    switch(state.activeTab) {
+        case 'Dashboard': setupDashboardListeners(); break;
+        case 'Questions': setupQuestionsListeners(); break;
+        case 'Builder': setupBuilderListeners(); break;
+        case 'Stories': setupStoriesListeners(); break;
+        case 'Principles': setupPrinciplesListeners(); break;
+        case 'Practice': setupPracticeListeners(); break;
+        case '📊 Analytics': setupAnalyticsListeners(); break;
+    }
+
+    // Modal Listeners
+    getEl('startDrillBtn').addEventListener('click', startDrill);
+    getEl('closeFollowUpBtn').addEventListener('click', () => getEl('followUpPopup').style.display = 'none');
+    getEl('cancelPracticeBtn').addEventListener('click', stopAndClosePractice);
+    getEl('savePracticeStoryBtn').addEventListener('click', savePracticeStory);
+}
+
+function handleDarkModeToggle() {
+    state.isDarkMode = !state.isDarkMode;
+    if (state.isDarkMode) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    saveState();
+}
+
+function handleThemeToggle() {
+    const currentIndex = THEME_NAMES.indexOf(state.theme);
+    const nextIndex = (currentIndex + 1) % THEME_NAMES.length;
+    state.theme = THEME_NAMES[nextIndex];
+
+    appBody.className = state.theme === 'Professional' ? '' : `theme-${state.theme.toLowerCase()}`;
+    
+    saveState();
+}
+
+function handleTabNavClick(e) {
+    if (e.target.classList.contains('tab')) {
+        const tab = e.target.dataset.tab;
+        if (tab === state.activeTab) return; // No change
+        
+        trackTimeSpent();
+        state.activeTab = tab;
+        state.editingStoryIndex = null; // Clear editing state
+        saveAndRerender();
+    }
+}
+
+function saveAndRerender() {
+    saveState();
+    render();
+    attachEventListeners();
+}
+
+// --- Dashboard Listeners ---
+function setupDashboardListeners() {
+    getEl('exportDataBtn').addEventListener('click', exportData);
+    getEl('importDataBtn').addEventListener('click', () => getEl('importFile').click());
+    getEl('importFile').addEventListener('change', importData);
+    getEl('resetProgressBtn').addEventListener('click', resetProgress);
+    getEl('emailMentorBtn').addEventListener('click', generateMentorEmail); // NEW LISTENER
+}
+
+// --- Questions Listeners ---
+function setupQuestionsListeners() {
+    const filter = getEl('questionFilter');
+    const list = getEl('questionList');
+    
+    const renderQuestionList = () => {
+        const selectedPrinciple = filter.value;
+        const filtered = QUESTIONS.filter(q => selectedPrinciple === 'all' || q.principle === selectedPrinciple);
+        
+        list.innerHTML = filtered.map((q) => {
+            const originalIndex = QUESTIONS.findIndex(origQ => origQ.text === q.text);
+            const isChecked = state.answeredQuestions.includes(originalIndex);
+            
+            return `
+                <li class="card flex items-start space-x-4">
+                    <input type="checkbox" data-index="${originalIndex}" class="mt-1" style="height: 1.25rem; width: 1.25rem; accent-color: var(--c-accent)" ${isChecked ? 'checked' : ''}>
+                    <div>
+                        <span class="font-semibold text-sm" style="color: var(--c-accent);">${q.principle}</span>
+                        <p>${q.text}</p>
+                    </div>
+                </li>
+            `;
+        }).join('');
+    };
+
+    filter.addEventListener('change', renderQuestionList);
+    list.addEventListener('change', (e) => {
+        if (e.target.type === 'checkbox') {
+            const index = parseInt(e.target.dataset.index, 10);
+            const answered = new Set(state.answeredQuestions);
+            
+            if (e.target.checked) {
+                answered.add(index);
+            } else {
+                answered.delete(index);
+            }
+            
+            state.answeredQuestions = Array.from(answered);
+            saveState();
+        }
+    });
+
+    renderQuestionList();
+}
+
+// --- Builder Logic ---
+function checkAnswerQuality(id, minWords) {
+    const el = getEl(id);
+    const feedbackEl = getEl(`${id}-feedback`);
+    const wordCount = el.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    const passed = wordCount >= minWords;
+    
+    feedbackEl.innerHTML = `${wordCount} words. Min ${minWords} words recommended.`;
+    feedbackEl.className = `feedback ${passed ? 'pass' : 'fail'}`;
+    
+    return passed;
+}
+
+function setupBuilderListeners() {
+    ['s', 't', 'a', 'r'].forEach(id => {
+        const minWords = (id === 's' || id === 't') ? 40 : 75;
+        getEl(id).addEventListener('input', () => checkAnswerQuality(id, minWords));
+    });
+
+    getEl('saveStoryBtn').addEventListener('click', saveStory);
+    
+    // Populate form if editing
+    if (state.editingStoryIndex !== null) {
+        const story = state.savedStories[state.editingStoryIndex];
+        // The HTML template already handles initial population, but for completeness:
+        getEl('principleFocus').value = story.principle;
+        getEl('storyTitle').value = story.title;
+        getEl('q').value = story.q;
+        getEl('s').value = story.s;
+        getEl('t').value = story.t;
+        getEl('a').value = story.a;
+        getEl('r').value = story.r;
+        
+        // Run checks once on load
+        checkAnswerQuality('s', 40);
+        checkAnswerQuality('t', 40);
+        checkAnswerQuality('a', 75);
+        checkAnswerQuality('r', 75);
+    }
+}
+
+function saveStory() {
+    const principle = getEl('principleFocus').value;
+    const title = getEl('storyTitle').value;
+    const q = getEl('q').value;
+    const s = getEl('s').value;
+    const t = getEl('t').value;
+    const a = getEl('a').value;
+    const r = getEl('r').value;
+
+    if (!title.trim() || !s.trim() || !t.trim() || !a.trim() || !r.trim()) {
+        alert("Please fill in the Story Title, Situation, Task, Action, and Result before saving.");
+        return;
+    }
+
+    const passedQuality = checkAnswerQuality('s', 40) && checkAnswerQuality('t', 40) && checkAnswerQuality('a', 75) && checkAnswerQuality('r', 75);
+
+    const newStory = {
+        id: Date.now(),
+        title,
+        principle,
+        q,
+        s,
+        t,
+        a,
+        r,
+        passedQuality,
+        saveDate: new Date().toLocaleDateString()
+    };
+    
+    if (state.editingStoryIndex !== null) {
+        newStory.id = state.savedStories[state.editingStoryIndex].id;
+        state.savedStories[state.editingStoryIndex] = newStory;
+        state.editingStoryIndex = null;
+        alert(`Story "${title}" updated!`);
+    } else {
+        state.savedStories.push(newStory);
+        alert(`Story "${title}" saved!`);
+    }
+
+    state.activeTab = 'Stories';
+    saveAndRerender();
+}
+
+// --- Stories Logic ---
+function setupStoriesListeners() {
+    const listEl = getEl('storyRepositoryList');
+    
+    if (state.savedStories.length === 0) {
+        listEl.innerHTML = '<p class="text-center text-muted">Your repository is empty. Go to the Builder tab to create a story!</p>';
+        return;
+    }
+
+    listEl.innerHTML = state.savedStories.map((story, index) => `
+        <div class="card">
+            <div class="flex justify-between items-center cursor-pointer" data-action="toggle" data-index="${index}">
+                <h3 class="font-semibold text-base m-0">${story.passedQuality ? '🟢' : '🔴'} [${story.principle}] ${story.title}</h3>
+                <span class="text-xl" style="transition: transform 0.3s;">▼</span>
+            </div>
+            <div class="story-content" data-content-index="${index}">
+                <p><strong>Q:</strong> ${story.q || 'N/A'}</p>
+                <p id="s"><strong>S:</strong> ${story.s || 'N/A'}</p>
+                <p id="t"><strong>T:</strong> ${story.t || 'N/A'}</p>
+                <p id="a"><strong>A:</strong> ${story.a || 'N/A'}</p>
+                <p id="r"><strong>R:</strong> ${story.r || 'N/A'}</p>
+                <div class="flex gap-2 mt-4">
+                    <button class="btn-primary flex-1" data-action="edit" data-index="${index}">📝 Edit</button>
+                    <button class="btn-danger flex-1" data-action="delete" data-index="${index}">🗑️ Delete</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    listEl.addEventListener('click', handleStoryAction);
+}
+
+function handleStoryAction(e) {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    
+    const action = target.dataset.action;
+    const index = parseInt(target.dataset.index, 10);
+    const contentEl = getEl('storyRepositoryList').querySelector(`[data-content-index="${index}"]`);
+    
+    if (action === 'toggle') {
+        const isExpanded = contentEl.classList.toggle('expanded');
+        target.querySelector('span').style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    } else if (action === 'edit') {
+        state.editingStoryIndex = index;
+        state.activeTab = 'Builder';
+        saveAndRerender();
+    } else if (action === 'delete') {
+        if (confirm(`Are you sure you want to delete the story: "${state.savedStories[index].title}"?`)) {
+            state.savedStories.splice(index, 1);
+            saveAndRerender();
+        }
+    }
+}
+
+// --- Principles Logic ---
+function setupPrinciplesListeners() {
+    getEl('principlesList').addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action="toggle-principle"]');
+        if (!target) return;
+        
+        const index = target.closest('.card').dataset.index;
+        const contentEl = getEl('principlesList').querySelector(`[data-content-index="${index}"]`);
+        
+        const isExpanded = contentEl.classList.toggle('expanded');
+        target.querySelector('span').style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+}
+
+// --- Practice Logic ---
+function toggleTimerDuration() {
+    currentTimerOptionIndex = (currentTimerOptionIndex + 1) % TIMER_OPTIONS.length;
+    getEl('timer-setting-display').innerText = TIMER_OPTIONS[currentTimerOptionIndex].label;
+}
+
+function setupPracticeListeners() {
+    getEl('getStarQuestionBtn').addEventListener('click', () => getPracticeQuestion('star'));
+    getEl('getMixedQuestionBtn').addEventListener('click', () => getPracticeQuestion('mixed'));
+    getEl('toggleTimerBtn').addEventListener('click', toggleTimerDuration);
+}
+
+function getPracticeQuestion(type) {
+    if (type === 'star') {
+        currentPracticeQuestion = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+    } else {
+        const all = [...QUESTIONS, ...SCENARIO_QUESTIONS];
+        currentPracticeQuestion = all[Math.floor(Math.random() * all.length)];
+    }
+    
+    let questionText;
+    if ('principle' in currentPracticeQuestion) {
+        questionText = `[${currentPracticeQuestion.principle}] - ${currentPracticeQuestion.text}`;
+    } else {
+        questionText = `[${currentPracticeQuestion.type}] - ${currentPracticeQuestion.text}`;
+    }
+    
+    getEl('practicePopupQuestion').innerText = questionText;
+    
+    // Clear previous input
+    ['practice-s', 'practice-t', 'practice-a', 'practice-r'].forEach(id => getEl(id).value = '');
+    
+    getEl('practicePopup').style.display = 'flex';
+    startTimer(TIMER_OPTIONS[currentTimerOptionIndex].duration);
+}
+
+function savePracticeStory() {
+    stopTimer();
+    recordDrill();
+    
+    const qText = currentPracticeQuestion.text;
+    const principle = currentPracticeQuestion.principle || currentPracticeQuestion.type || 'General';
+    const s = getEl('practice-s').value;
+    const t = getEl('practice-t').value;
+    const a = getEl('practice-a').value;
+    const r = getEl('practice-r').value;
+
+    if (!s.trim() && !t.trim() && !a.trim() && !r.trim()) {
+        if (!confirm("All fields are empty. Do you want to save a blank story?")) {
+            return;
+        }
+    }
+    
+    const title = `Practice: ${qText.substring(0, 30)}...`;
+
+    const newStory = {
+        id: Date.now(),
+        title,
+        principle,
+        q: qText,
+        s,
+        t,
+        a,
+        r,
+        passedQuality: false, // Practice stories are not quality checked by default
+        saveDate: new Date().toLocaleDateString()
+    };
+    
+    state.savedStories.push(newStory);
+    alert(`Story "${title}" saved!`);
+    getEl('practicePopup').style.display = 'none';
+    state.activeTab = 'Stories';
+    saveAndRerender();
+}
+
+function stopAndClosePractice() {
+    stopTimer();
+    if (confirm("Stop practice session? Your progress will not be saved.")) {
+        getEl('practicePopup').style.display = 'none';
+        // Go back to the practice tab to show the control again
+        state.activeTab = 'Practice';
+        saveAndRerender(); 
+    } else {
+        startTimer(currentTimerDuration); // Restart timer if canceled
+    }
+}
+
+function startTimer(duration) {
+    stopTimer();
+    let time = duration;
+    currentTimerDuration = duration;
+    
+    const updateTimerDisplay = () => {
+        const minutes = String(Math.floor(time / 60)).padStart(1, '0');
+        const seconds = String(time % 60).padStart(2, '0');
+        practicePopupTimer.innerText = `${minutes}:${seconds}`;
+        
+        if (time <= 10) {
+            practicePopupTimer.style.color = 'var(--c-danger)';
+        } else {
+            practicePopupTimer.style.color = 'var(--c-text)';
+        }
+
+        if (time <= 0) {
+            stopTimer();
+            showFollowUp('Time’s Up!', 'You reached your time limit. Focus on the Result now and then click Stop & Save. Your next interviewer follow-up is ready.');
+            startFollowUpTimer(); // Start follow-up cue
+        } else {
+            time--;
+        }
+    };
+
+    updateTimerDisplay(); // Initial call
+    timerInterval = setInterval(updateTimerDisplay, 1000);
+}
+
+function startFollowUpTimer() {
+    const followUpDuration = 10; // seconds
+    let time = followUpDuration;
+
+    const followUpInterval = setInterval(() => {
+        time--;
+        if (time <= 0) {
+            clearInterval(followUpInterval);
+            showFollowUp('Interviewer Follow-up', FOLLOW_UP_PROMPTS[Math.floor(Math.random() * FOLLOW_UP_PROMPTS.length)]);
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+function recordDrill() {
+    const today = new Date().toDateString();
+    if (state.lastDrillDate !== today) {
+        if (state.lastDrillDate) {
+            const yesterday = new Date(new Date().setDate(new Date().getDate() - 1)).toDateString();
+            if (state.lastDrillDate === yesterday) {
+                state.streak++;
+            } else {
+                state.streak = 1;
+            }
+        } else {
+            state.streak = 1;
+        }
+    }
+    state.lastDrillDate = today;
+    saveState();
+}
+
+function startDrill() {
+    getEl('dailyDrillPopup').style.display = 'none';
+    state.activeTab = 'Practice';
+    saveAndRerender();
+    getEl('getStarQuestionBtn')?.click(); // Auto-start a drill
+}
+
+function showFollowUp(title, text) {
+    const popup = getEl('followUpPopup');
+    getEl('followUpPopupTitle').innerText = title;
+    getEl('followUpPopupText').innerText = text;
+    
+    // Simple way to ensure the popup is visible before displaying
+    // This is mainly for the end-of-timer cue
+    if (title === 'Time’s Up!') {
+        popup.style.display = 'flex';
+        return;
+    }
+
+    // Wait a bit before showing the follow-up prompt
+    let delay = 0;
+    switch(title) {
+        case 'Time’s Up!': delay = 0; break; // Immediate
+        default: delay = 1500; // 1.5 seconds later
+    }
+    
+    // This part is for the time-out function when the timer hits zero
+    if (title === 'Interviewer Follow-up') {
+        popup.style.display = 'flex';
+    }
+}
+
+
+// --- Analytics Logic ---
+function setupAnalyticsListeners() {
+    getEl('resetTimeBtn').addEventListener('click', () => {
+        if (confirm("Reset all time tracking data? This cannot be undone.")) {
+            state.tabTimeSpent = {};
+            saveAndRerender();
+        }
+    });
+}
+
+function trackTimeSpent() {
+    const now = Date.now();
+    const oldTabName = state.activeTab;
+    const duration = Math.floor((now - lastTabChangeTime) / 1000); // seconds
+    
+    if (oldTabName) {
+        state.tabTimeSpent[oldTabName] = (state.tabTimeSpent[oldTabName] || 0) + duration;
+    }
+    lastTabChangeTime = now;
+}
+
+
+// --- Streak Logic & Daily Drill ---
+function checkStreak() {
+    const today = new Date().toDateString();
+    // Check if the daily drill is pending
+    if (state.lastDrillDate !== today) {
+        // If it's a new day, show the drill popup
+        getEl('dailyDrillPopup').style.display = 'flex';
+    }
+    
+    // If last drill was 2 days ago or more, reset streak in the background
+    if (state.lastDrillDate) {
+        const lastDate = new Date(state.lastDrillDate);
+        const todayDate = new Date();
+        const diffTime = Math.abs(todayDate - lastDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        if (diffDays > 1 && diffDays !== 0 && state.lastDrillDate !== today) {
+            state.streak = 0;
+            saveState();
+        }
+    }
+}
+
+
+// --- Data Management ---
+function exportData() {
+    const dataStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = `LBA2_Prep_Data_${new Date().toISOString().slice(0, 10)}.json`;
+    link.href = url;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        try {
+            const imported = JSON.parse(ev.target.result);
+            // Merge state, ensuring array fields are overwritten/replaced
+            state = { ...state, ...imported }; 
+            alert("Data imported successfully!");
+            saveAndRerender();
+        } catch (error) {
+            alert("Failed to import data. Please ensure the file is a valid JSON export.");
+        }
+    };
+    reader.readAsText(file);
+}
+
+function resetProgress() {
+    if (confirm("Erase ALL saved progress? This includes stories, answers, and streak. This cannot be undone.")) {
+        localStorage.removeItem('appState');
+        window.location.reload();
+    }
+}
+
+// ----------------------------------------------------------------------
+// --- INITIALIZATION
+// ----------------------------------------------------------------------
+loadState();
+checkStreak();
+render();
+attachEventListeners();
+
+});
+</script>
+</body>
+</html>
